@@ -1,0 +1,1271 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 4%;
+    --foreground: 220 27% 96%;
+    --card: 222 35% 8%;
+    --card-foreground: 220 27% 96%;
+    --popover: 222 35% 8%;
+    --popover-foreground: 220 27% 96%;
+    --primary: 168 65% 50%;
+    --primary-foreground: 222 47% 4%;
+    --secondary: 220 20% 14%;
+    --secondary-foreground: 220 27% 96%;
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 15% 65%;
+    --accent: 168 65% 50%;
+    --accent-foreground: 222 47% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 168 65% 50%;
+    --radius: 1.125rem;
+    /* Used by alert grid + legacy shadcn calc() */
+    --spacing: 0.25rem;
+    /* Sidebar (shadcn) — align with main tokens */
+    --sidebar-background: 222 47% 4%;
+    --sidebar-foreground: 220 27% 96%;
+    --sidebar-primary: 168 65% 50%;
+    --sidebar-primary-foreground: 222 47% 4%;
+    --sidebar-accent: 220 20% 14%;
+    --sidebar-accent-foreground: 220 27% 96%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 168 65% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: Manrope, sans-serif;
+    background-color: #0C090E;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+  
+  .font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    background: linear-gradient(90deg, #3B82F6 0%, #8B5CF6 50%, #EC4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .gradient-border {
+    position: relative;
+  }
+  
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #3B82F6, #8B5CF6, #EC4899);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  
+  .glow-teal {
+    box-shadow: 0 0 40px rgba(255, 114, 167, 0.3), 0 0 80px rgba(255, 114, 167, 0.15);
+  }
+  
+  .glow-purple {
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.3), 0 0 80px rgba(139, 92, 246, 0.15);
+  }
+  
+  .card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-6px);
+    border-color: rgba(244, 246, 250, 0.18);
+  }
+  
+  .btn-primary {
+    @apply px-7 py-3 rounded-full font-medium transition-all duration-300;
+    background: linear-gradient(90deg, #FF72A7 0%, #1FA896 100%);
+    color: #0C090E;
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255, 114, 167, 0.4);
+  }
+  
+  .btn-outline {
+    @apply px-7 py-3 rounded-full font-medium transition-all duration-300;
+    border: 1px solid rgba(244, 246, 250, 0.2);
+    background: transparent;
+    color: #F4F6FA;
+  }
+  
+  .btn-outline:hover {
+    border-color: rgba(255, 114, 167, 0.5);
+    background: rgba(255, 114, 167, 0.1);
+  }
+  
+  .grid-overlay {
+    background-image: 
+      linear-gradient(rgba(244, 246, 250, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244, 246, 250, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.04;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  
+  .section-pinned {
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .text-eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-[#FF72A7];
+  }
+  
+  .product-card {
+    @apply rounded-[18px] border border-[rgba(244,246,250,0.08)] bg-[rgba(17,24,39,0.6)] backdrop-blur-sm;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(244, 246, 250, 0.18);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  }
+  
+  .dosage-selector {
+    @apply flex flex-wrap gap-2;
+  }
+  
+  .dosage-option {
+    @apply px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200;
+    border: 1px solid rgba(244, 246, 250, 0.15);
+    background: transparent;
+    color: #A9B3C7;
+  }
+  
+  .dosage-option:hover {
+    border-color: rgba(255, 114, 167, 0.5);
+    color: #F4F6FA;
+  }
+  
+  .dosage-option.active {
+    background: rgba(255, 114, 167, 0.15);
+    border-color: #FF72A7;
+    color: #FF72A7;
+  }
+  
+  .badge {
+    @apply px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider;
+  }
+  
+  .badge-best-seller {
+    background: linear-gradient(90deg, rgba(239, 68, 68, 0.2), rgba(249, 115, 22, 0.2));
+    color: #F97316;
+    border: 1px solid rgba(249, 115, 22, 0.3);
+  }
+  
+  .badge-high-demand {
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2));
+    color: #8B5CF6;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+  }
+  
+  .scroll-indicator {
+    animation: bounce 2s infinite;
+  }
+  
+  @keyframes shimmer {
+    100% { transform: translateX(100%); }
+  }
+
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-10px);
+    }
+    60% {
+      transform: translateY(-5px);
+    }
+  }
+  
+  .float-animation {
+    animation: float 4s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  .pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+  
+  @keyframes pulseGlow {
+    0%, 100% {
+      opacity: 0.6;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  
+  /* Hologram Effect Animation */
+  @keyframes hologramShift {
+    0% {
+      background-position: 0% 0%;
+    }
+    50% {
+      background-position: 100% 100%;
+    }
+    100% {
+      background-position: 0% 0%;
+    }
+  }
+  
+  .hologram-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hologram-shine::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 30%,
+      rgba(255, 0, 255, 0.1) 35%,
+      rgba(0, 255, 255, 0.1) 40%,
+      rgba(255, 255, 0, 0.1) 45%,
+      rgba(0, 255, 0, 0.1) 50%,
+      rgba(255, 0, 255, 0.1) 55%,
+      transparent 60%
+    );
+    animation: hologramShine 4s linear infinite;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+  
+  @keyframes hologramShine {
+    0% {
+      transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+    100% {
+      transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+
+
+/* ================================================================
+   LANDING PAGE — premium aesthetic, kept SIMPLE and reliable.
+   ----------------------------------------------------------------
+   Scoped under .landing-page so Login, Dashboard, Checkout, Admin
+   are untouched. Uses properly escaped Tailwind selectors (\[ \#)
+   so overrides target the exact compiled utility classes — no
+   fragile attribute substring matching.
+   ================================================================ */
+
+.landing-page {
+  /* --- core palette --- */
+  --lp-bg-deep:      #03050B;
+  --lp-bg:           #06091A;
+  --lp-surface:      rgba(15, 19, 40, 0.72);
+  --lp-hairline:     rgba(232, 240, 255, 0.10);
+  --lp-mint:         #FF72A7;
+  --lp-mint-bright:  #5EEAD4;
+  --lp-mint-deep:    #14B8A6;
+  --lp-azure:        #93C5FD;
+  --lp-azure-deep:   #60A5FA;
+  --lp-gold:         #E8C547;
+  --lp-text:         #F4F7FB;
+  --lp-text-soft:    #C7CFDD;
+  --lp-text-muted:   #8A93A8;
+
+  /* layered radial mesh + obsidian base */
+  background:
+    radial-gradient(1100px 700px at 10% -8%,  rgba(255, 114, 167, 0.14), transparent 55%),
+    radial-gradient(900px 600px at 90% 10%,   rgba(147, 197, 253, 0.10), transparent 55%),
+    radial-gradient(800px 500px at 50% 110%,  rgba(232, 197, 71, 0.06), transparent 55%),
+    linear-gradient(180deg, #03050B 0%, #06091A 50%, #03050B 100%);
+  color: var(--lp-text);
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+/* atmospheric aurora layer (already toggled via JSX) */
+.landing-page .landing-aurora {
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 18% 20%, rgba(255, 114, 167, 0.10), transparent 65%),
+    radial-gradient(55% 45% at 82% 30%, rgba(147, 197, 253, 0.08), transparent 65%),
+    radial-gradient(45% 40% at 50% 90%, rgba(232, 197, 71, 0.05), transparent 65%);
+  filter: blur(50px) saturate(1.05);
+  animation: lpAurora 28s ease-in-out infinite alternate;
+}
+
+@keyframes lpAurora {
+  0%   { transform: translate3d(0, 0, 0) scale(1);    opacity: 0.85; }
+  50%  { transform: translate3d(2.5%, -1.5%, 0) scale(1.05); opacity: 1; }
+  100% { transform: translate3d(-1.5%, 2%, 0) scale(1.02);   opacity: 0.9; }
+}
+
+/* keep the existing noise overlay subtle */
+.landing-page .noise-overlay {
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+}
+
+/* ================================================================
+   Section background overrides
+   ----------------------------------------------------------------
+   Each section in the landing page has inline style="background:
+   #0C090E" or class bg-[#0C090E]. Make them all transparent so
+   the .landing-page mesh shows through.
+   ================================================================ */
+
+.landing-page section {
+  background: transparent !important;
+}
+
+/* The bg-[#0C090E] / bg-[#0D1117] Tailwind classes — properly escaped */
+.landing-page .bg-\[\#0C090E\],
+.landing-page .bg-\[\#0D1117\] {
+  background-color: transparent !important;
+}
+
+/* ================================================================
+   Polished gradient text — uses the brand triple gradient but
+   with the mint at the start so it reads "premium pharma".
+   ================================================================ */
+
+.landing-page .gradient-text {
+  background: linear-gradient(92deg, var(--lp-mint-bright) 0%, var(--lp-mint) 40%, var(--lp-azure) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 16px rgba(255, 114, 167, 0.25));
+}
+
+.landing-page .gradient-border::before {
+  background: linear-gradient(92deg, var(--lp-mint), var(--lp-azure), var(--lp-gold));
+}
+
+/* ================================================================
+   Eyebrow label refresh — leader-dash + mint glow
+   ================================================================ */
+
+.landing-page .text-eyebrow {
+  position: relative;
+  color: var(--lp-mint);
+  text-shadow: 0 0 14px rgba(255, 114, 167, 0.35);
+  padding-left: 18px;
+}
+.landing-page .text-eyebrow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 1px;
+  background: var(--lp-mint);
+  box-shadow: 0 0 8px var(--lp-mint);
+}
+
+/* ================================================================
+   Premium primary button — chrome highlight + mint glow + sweep
+   ================================================================ */
+
+.landing-page .btn-primary {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 50%),
+    linear-gradient(92deg, var(--lp-mint) 0%, var(--lp-mint-bright) 50%, var(--lp-azure) 100%);
+  color: var(--lp-bg-deep);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    0 8px 22px rgba(255, 114, 167, 0.28),
+    0 0 36px rgba(255, 114, 167, 0.18);
+}
+
+.landing-page .btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.landing-page .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    0 14px 32px rgba(255, 114, 167, 0.42),
+    0 0 56px rgba(255, 114, 167, 0.28);
+}
+
+.landing-page .btn-primary:hover::after {
+  transform: translateX(120%);
+}
+
+.landing-page .btn-outline {
+  border: 1px solid var(--lp-hairline);
+  background: rgba(13, 17, 38, 0.45);
+  color: var(--lp-text);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.landing-page .btn-outline:hover {
+  border-color: rgba(255, 114, 167, 0.55);
+  background: rgba(255, 114, 167, 0.08);
+  color: var(--lp-mint-bright);
+  box-shadow: inset 0 1px 0 rgba(255, 114, 167, 0.2), 0 0 24px rgba(255, 114, 167, 0.18);
+}
+
+/* ================================================================
+   Glass product cards — real depth, hover holographic shine
+   ================================================================ */
+
+.landing-page .product-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(20, 24, 50, 0.78) 0%, rgba(11, 14, 34, 0.72) 100%);
+  border: 1px solid var(--lp-hairline);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 16px 36px rgba(0, 0, 0, 0.42),
+    0 30px 70px rgba(3, 5, 11, 0.5);
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s, box-shadow 0.4s;
+}
+
+/* overhead lab-light highlight */
+.landing-page .product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 114, 167, 0.06) 0%, transparent 14%);
+  z-index: 1;
+}
+
+/* holographic shine, on hover only */
+.landing-page .product-card::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background: conic-gradient(from 200deg at 50% 50%,
+    transparent 0deg,
+    rgba(255, 114, 167, 0.16) 80deg,
+    rgba(147, 197, 253, 0.16) 160deg,
+    rgba(232, 197, 71, 0.14) 240deg,
+    transparent 320deg);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 0;
+  mix-blend-mode: screen;
+  filter: blur(18px);
+}
+
+.landing-page .product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 114, 167, 0.30);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 114, 167, 0.18),
+    0 0 0 1px rgba(255, 114, 167, 0.18),
+    0 22px 50px rgba(0, 0, 0, 0.55),
+    0 0 60px rgba(255, 114, 167, 0.14);
+}
+
+.landing-page .product-card:hover::after {
+  opacity: 1;
+}
+
+.landing-page .product-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ================================================================
+   Refined glow utilities + grid overlay
+   ================================================================ */
+
+.landing-page .glow-teal {
+  box-shadow:
+    0 0 0 1px rgba(255, 114, 167, 0.20),
+    0 0 28px rgba(255, 114, 167, 0.32),
+    0 0 64px rgba(255, 114, 167, 0.18);
+}
+
+.landing-page .glow-purple {
+  box-shadow:
+    0 0 0 1px rgba(147, 197, 253, 0.18),
+    0 0 28px rgba(147, 197, 253, 0.28),
+    0 0 64px rgba(147, 197, 253, 0.16);
+}
+
+.landing-page .grid-overlay {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 114, 167, 0.10) 1px, transparent 1.2px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 45%, transparent 100%);
+  opacity: 0.7 !important;
+}
+
+/* ================================================================
+   Custom scrollbar + selection
+   ================================================================ */
+
+.landing-page ::-webkit-scrollbar { width: 10px; height: 10px; }
+.landing-page ::-webkit-scrollbar-track { background: rgba(3, 5, 11, 0.6); }
+.landing-page ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--lp-mint) 0%, var(--lp-mint-deep) 100%);
+  border-radius: 8px;
+  border: 2px solid rgba(3, 5, 11, 0.8);
+}
+.landing-page ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--lp-mint-bright) 0%, var(--lp-mint) 100%);
+}
+
+.landing-page ::selection {
+  background: rgba(255, 114, 167, 0.32);
+  color: #FFFFFF;
+}
+
+/* ================================================================
+   Nav glass-when-scrolled
+   ----------------------------------------------------------------
+   Navigation.tsx adds bg-[rgba(7,10,18,0.9)] when isScrolled is true.
+   Match that escaped class so we only style the scrolled state.
+   At top of page (bg-transparent) we leave the nav alone so the
+   hero sits cleanly underneath.
+   ================================================================ */
+
+.landing-page nav.bg-\[rgba\(7\,10\,18\,0\.9\)\] {
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  background: linear-gradient(180deg, rgba(3, 5, 11, 0.82) 0%, rgba(3, 5, 11, 0.62) 100%) !important;
+  border-bottom-color: var(--lp-hairline) !important;
+}
+
+/* Nav logo — shift PNG gradient toward landing mint / azure + soft mint halo */
+.landing-page nav .lp-nav-logo-img {
+  filter:
+    brightness(1.06)
+    saturate(1.12)
+    hue-rotate(-52deg)
+    drop-shadow(0 0 14px rgba(255, 114, 167, 0.22))
+    drop-shadow(0 0 28px rgba(147, 197, 253, 0.12));
+}
+/* ================================================================
+   HERO SECTION
+   ================================================================ */
+
+.landing-page .lp-hero {
+  position: relative;
+  z-index: 1;
+  /* nav heights: 64 / 80 / 96px → leave breathing room above title */
+  padding: 96px 1rem 40px;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+@media (min-width: 640px) {
+  .landing-page .lp-hero { padding: 112px 1.5rem 44px; }
+}
+@media (min-width: 1024px) {
+  /* lg nav = 96px; +48px clearance below navbar */
+  .landing-page .lp-hero { padding: 144px 4% 48px; }
+}
+
+/* mint halo behind the headline */
+.landing-page .lp-hero::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(900px, 90%);
+  height: 420px;
+  background: radial-gradient(ellipse at center, rgba(255, 114, 167, 0.16) 0%, transparent 65%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* hairline accent at the bottom — marks the hero/catalog seam */
+.landing-page .lp-hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(360px, 70%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 114, 167, 0.45) 50%, transparent);
+  z-index: 2;
+}
+
+/*
+  Hero grid
+  Mobile: banners → intro → visual → tail (via display:contents + areas)
+  Desktop: left stack | full-height product panel
+*/
+.landing-page .lp-hero-grid {
+  position: relative;
+  z-index: 1;
+  width: min(1320px, 100%);
+  max-width: min(1320px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-areas:
+    "banners"
+    "intro"
+    "visual"
+    "tail";
+  gap: clamp(1.75rem, 4vw, 2.5rem);
+  align-items: center;
+  text-align: center;
+}
+
+.landing-page .lp-hero-left {
+  display: contents;
+}
+
+.landing-page .lp-hero-banners {
+  grid-area: banners;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+
+.landing-page .lp-hero-intro {
+  grid-area: intro;
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.landing-page .lp-hero-visual {
+  grid-area: visual;
+}
+
+.landing-page .lp-hero-tail {
+  grid-area: tail;
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .landing-page .lp-hero-grid {
+    width: min(1320px, 92%);
+    max-width: min(1320px, 92%);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "left visual";
+    column-gap: 56px;
+    row-gap: 0;
+    align-items: stretch;
+    text-align: left;
+  }
+
+  .landing-page .lp-hero-left {
+    grid-area: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .landing-page .lp-hero-banners {
+    grid-area: unset;
+  }
+
+  .landing-page .lp-hero-intro {
+    grid-area: unset;
+    margin: 0;
+    max-width: none;
+  }
+
+  .landing-page .lp-hero-tail {
+    grid-area: unset;
+    margin: 0;
+    max-width: none;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .landing-page .lp-hero-visual {
+    grid-area: visual;
+    align-self: stretch;
+  }
+}
+
+/* ----------------------------------------------------------------
+   Hero product trio — “lab runway” composition (no drop shadows).
+   Fan from a shared pivot + mesh + orbit + subtle hover depth.
+   ---------------------------------------------------------------- */
+
+.landing-page .lp-hero-visual {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 480px);
+  padding: 0.25rem 0 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .landing-page .lp-hero-visual {
+    justify-self: stretch;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+  }
+}
+
+.landing-page .lp-hero-visual-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(268px, 78vw, 360px);
+  margin: 0 auto;
+  isolation: isolate;
+  overflow: visible;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+@media (min-width: 1024px) {
+  .landing-page .lp-hero-visual-stage {
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 100%;
+    margin: 0;
+  }
+}
+
+.landing-page .lp-hero-visual-stage::before,
+.landing-page .lp-hero-visual-stage::after {
+  content: none;
+}
+
+.landing-page .lp-hero-visual-orbit {
+  display: none;
+}
+
+.landing-page .lp-hero-visual-sweep {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: 108%;
+  max-width: 420px;
+  height: 52%;
+  transform: translateX(-50%) rotate(-8deg);
+  background: linear-gradient(
+    118deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.02) 42%,
+    rgba(255, 114, 167, 0.05) 50%,
+    transparent 58%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.landing-page .lp-hero-bottle {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.landing-page .lp-hero-bottle--center {
+  left: 50%;
+  z-index: 4;
+  width: 54%;
+  max-width: 252px;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+/* Center hero: GSAP-driven rotate-in / zoom-out carousel (see LandingHeroCarouselImage) */
+.landing-page .lp-hero-carousel-frame {
+  width: 100%;
+  display: block;
+  transform-origin: 50% 90%;
+}
+
+.landing-page .lp-hero-bottle--left {
+  left: 50%;
+  z-index: 2;
+  width: 36%;
+  max-width: 152px;
+  transform: translateX(calc(-50% - clamp(72px, 22vw, 108px))) rotate(-17deg);
+  transform-origin: 70% 100%;
+}
+
+.landing-page .lp-hero-bottle--right {
+  left: 50%;
+  z-index: 2;
+  width: 34%;
+  max-width: 144px;
+  transform: translateX(calc(-50% + clamp(68px, 20vw, 102px))) rotate(15deg);
+  transform-origin: 30% 100%;
+}
+
+@media (min-width: 640px) {
+  .landing-page .lp-hero-bottle--center {
+    max-width: 278px;
+    width: 50%;
+  }
+
+  .landing-page .lp-hero-bottle--left {
+    max-width: 164px;
+    transform: translateX(calc(-50% - clamp(88px, 18vw, 118px))) rotate(-15deg);
+  }
+
+  .landing-page .lp-hero-bottle--right {
+    max-width: 156px;
+    transform: translateX(calc(-50% + clamp(82px, 17vw, 112px))) rotate(13deg);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Vertically center the product trio in the tall neon panel */
+  .landing-page .lp-hero-bottle {
+    bottom: auto;
+    top: 50%;
+  }
+
+  .landing-page .lp-hero-bottle--center {
+    max-width: 360px;
+    width: 58%;
+    transform: translate(-50%, -46%);
+  }
+
+  .landing-page .lp-hero-bottle--left {
+    max-width: 210px;
+    width: 40%;
+    transform: translate(calc(-50% - 148px), -42%) rotate(-14deg);
+  }
+
+  .landing-page .lp-hero-bottle--right {
+    max-width: 198px;
+    width: 38%;
+    transform: translate(calc(-50% + 140px), -42%) rotate(12deg);
+  }
+}
+
+.landing-page .lp-hero-bottle--left,
+.landing-page .lp-hero-bottle--right {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-page .lp-hero-bottle picture {
+  display: contents;
+}
+
+.landing-page .lp-hero-bottle-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Wings slightly cooler / flatter so the hero pops */
+.landing-page .lp-hero-bottle-img--wing {
+  filter: saturate(0.88) brightness(0.96);
+}
+
+.landing-page .lp-hero-bottle-img--hero {
+  filter: saturate(1.05);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .landing-page .lp-hero-visual-stage:hover .lp-hero-bottle-img--hero {
+    transform: translateY(-6px) scale(1.03);
+  }
+
+  .landing-page .lp-hero-visual-stage:hover .lp-hero-bottle-img--wing {
+    transform: translateY(-2px);
+  }
+
+  .landing-page .lp-hero-visual-stage:hover .lp-hero-bottle--left {
+    transform: translateX(calc(-50% - clamp(72px, 22vw, 108px))) rotate(-15deg);
+  }
+
+  .landing-page .lp-hero-visual-stage:hover .lp-hero-bottle--right {
+    transform: translateX(calc(-50% + clamp(68px, 20vw, 102px))) rotate(13deg);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .landing-page .lp-hero-visual-stage:hover .lp-hero-bottle--left {
+    transform: translateX(calc(-50% - clamp(88px, 18vw, 118px))) rotate(-13deg);
+  }
+
+  .landing-page .lp-hero-visual-stage:hover .lp-hero-bottle--right {
+    transform: translateX(calc(-50% + clamp(82px, 17vw, 112px))) rotate(11deg);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .landing-page .lp-hero-visual-stage:hover .lp-hero-bottle--center {
+    transform: translate(-50%, -48%);
+  }
+
+  .landing-page .lp-hero-visual-stage:hover .lp-hero-bottle--left {
+    transform: translate(calc(-50% - 148px), -44%) rotate(-12deg);
+  }
+
+  .landing-page .lp-hero-visual-stage:hover .lp-hero-bottle--right {
+    transform: translate(calc(-50% + 140px), -44%) rotate(10deg);
+  }
+}
+
+.landing-page .lp-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lp-mint);
+  text-shadow: 0 0 14px rgba(255, 114, 167, 0.35);
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 114, 167, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 114, 167, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  margin-bottom: 28px;
+}
+
+.landing-page .lp-hero-title {
+  font-size: clamp(2.25rem, 6vw, 4.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: var(--lp-text);
+  margin-bottom: 22px;
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  .landing-page .lp-hero-title {
+    font-size: clamp(3.5rem, 5vw, 5rem); /* 56–80px */
+    margin-bottom: 0;
+  }
+}
+
+.landing-page .lp-hero-lede {
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  line-height: 1.55;
+  color: var(--lp-text-soft);
+  max-width: 60ch;
+  margin: 0 auto 36px;
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  .landing-page .lp-hero-lede {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+.landing-page .lp-hero-ctas {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+@media (min-width: 1024px) {
+  .landing-page .lp-hero-ctas {
+    justify-content: flex-start;
+  }
+}
+
+.landing-page .lp-hero-ctas .btn-primary,
+.landing-page .lp-hero-ctas .btn-outline {
+  font-size: 14px;
+  padding: 14px 26px;
+}
+
+.landing-page .lp-hero-trust {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lp-text-muted);
+}
+
+@media (min-width: 1024px) {
+  .landing-page .lp-hero-trust {
+    justify-content: flex-start;
+  }
+}
+
+.landing-page .lp-hero-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.landing-page .lp-trust-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lp-mint);
+  box-shadow: 0 0 8px var(--lp-mint), 0 0 14px rgba(255, 114, 167, 0.45);
+  display: inline-block;
+}
+
+/* ================================================================
+   Catalog: tighten top padding so it sits close to the hero
+   ================================================================ */
+
+.landing-page section#catalog {
+  padding-top: 1.5rem !important;
+}
+@media (min-width: 1024px) {
+  .landing-page section#catalog { padding-top: 2.5rem !important; }
+}
+
+/* ================================================================
+   Reduced motion
+   ================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page .landing-aurora,
+  .landing-page .btn-primary::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .landing-page .lp-hero-bottle--left,
+  .landing-page .lp-hero-bottle--right,
+  .landing-page .lp-hero-bottle-img {
+    transition: none !important;
+  }
+
+  .landing-page .lp-hero-carousel-frame {
+    will-change: auto !important;
+  }
+
+  /* Softer logo glow when user prefers reduced motion */
+  .landing-page nav .lp-nav-logo-img {
+    filter:
+      brightness(1.04)
+      saturate(1.08)
+      hue-rotate(-48deg)
+      drop-shadow(0 0 10px rgba(255, 114, 167, 0.16));
+  }
+}
+
+/* COA dialog — product detail certificate modal */
+.coa-rg-dialog {
+  --coa-rg-purple: #8b5cf6;
+  --coa-rg-pink: #ec4899;
+  --coa-rg-green: #36ea51;
+  --coa-rg-gradient: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 52%, #ec4899 100%);
+  --coa-rg-gradient-btn: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+  border-color: rgba(139, 92, 246, 0.35) !important;
+  background: linear-gradient(155deg, rgba(16, 18, 32, 0.98) 0%, rgba(10, 10, 18, 0.96) 100%) !important;
+}
+
+.coa-rg-dialog-glow {
+  background: radial-gradient(ellipse 80% 50% at 20% 0%, rgba(139, 92, 246, 0.14) 0%, transparent 55%);
+}
+
+.coa-rg-panel {
+  position: relative;
+  border-color: rgba(139, 92, 246, 0.35) !important;
+  background: linear-gradient(155deg, rgba(16, 18, 32, 0.92) 0%, rgba(10, 10, 18, 0.88) 100%) !important;
+}
+
+.coa-rg-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 90% 55% at 15% 0%, rgba(139, 92, 246, 0.14) 0%, transparent 58%);
+  pointer-events: none;
+}
+
+.coa-rg-panel-glow {
+  background: radial-gradient(ellipse 80% 50% at 20% 0%, rgba(139, 92, 246, 0.1) 0%, transparent 55%);
+}
+
+.coa-rg-lab {
+  color: var(--coa-rg-green);
+}
+
+.coa-rg-badge {
+  color: #2cf357;
+  border: 1px solid rgba(32, 248, 53, 0.4);
+  background: rgba(139, 92, 246, 0.08);
+}
+
+.coa-rg-chart {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(8, 6, 18, 0.75) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.18);
+}
+
+.coa-rg-chart::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 18px,
+      rgba(139, 92, 246, 0.04) 18px,
+      rgba(139, 92, 246, 0.04) 19px);
+  pointer-events: none;
+}
+
+.coa-rg-purity-accent {
+  background: var(--coa-rg-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.coa-rg-verified {
+  color: var(--coa-rg-green);
+  border: 1px solid rgba(32, 248, 53, 0.4);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.coa-rg-progress-track {
+  background: rgba(139, 92, 246, 0.15);
+}
+
+.coa-rg-progress-bar {
+  background: var(--coa-rg-gradient);
+}
+
+.coa-rg-btn-primary {
+  background: var(--coa-rg-gradient-btn);
+  color: #f4f6fa;
+}
+
+.coa-rg-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.coa-rg-btn-secondary:hover {
+  border-color: rgba(139, 92, 246, 0.35) !important;
+}

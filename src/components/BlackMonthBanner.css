@@ -1,0 +1,188 @@
+/* Christmas 2×1 promo banner — container-query responsive.
+   Neon ring lives on the outer wrapper (same technique as EuStockBanner). */
+
+.promo-banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 627 / 190;
+  container-type: inline-size;
+  border-radius: 14px;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: 'Inter', sans-serif;
+  color: #fafafa;
+}
+
+.promo-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    radial-gradient(
+      ellipse at 45% 45%,
+      rgba(21, 46, 59, 0.13),
+      transparent 65%
+    );
+}
+
+.promo-content {
+  position: absolute;
+  top: 6%;
+  left: 15.7%;
+  width: 55%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 2;
+  white-space: nowrap;
+
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.12);
+}
+
+.promo-title {
+  margin: 0 0 0 3.5cqw;
+  font-size: 3.55cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.19cqw;
+  text-transform: uppercase;
+}
+
+.promo-subtitle {
+  margin: 0.75cqw 0 0 3.5cqw;
+  font-size: 2.75cqw;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.2;
+  letter-spacing: 0.19cqw;
+}
+
+.promo-offer {
+  display: flex;
+  align-items: center;
+  gap: 2.8cqw;
+  margin-top: 0.45cqw;
+}
+
+.promo-number {
+  font-size: 9.4cqw;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.15cqw;
+}
+
+.promo-divider {
+  width: 1.5px;
+  height: 7.3cqw;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.promo-products {
+  font-size: 3.55cqw;
+  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: 0.17cqw;
+}
+
+.promo-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.65cqw;
+  margin-left: 4.25cqw;
+  padding: 0.65cqw 2cqw;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 100px;
+  font-size: 2.55cqw;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.18cqw;
+
+  box-shadow:
+    inset 0 0 5px rgba(255, 255, 255, 0.04);
+}
+
+.promo-note {
+  margin: 0.8cqw 0 0 12cqw;
+  font-size: 2.08cqw;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: -0.05cqw;
+  color: #ebebeb;
+}
+
+.promo-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.promo-stars i {
+  position: absolute;
+  width: 0.32cqw;
+  height: 0.32cqw;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.65;
+  box-shadow:
+    0 0 3px #fff,
+    0 0 6px rgba(255, 255, 255, 0.6);
+}
+
+.promo-stars i:nth-child(1)  { left: 5%;  top: 19%; }
+.promo-stars i:nth-child(2)  { left: 10.5%; top: 11%; }
+.promo-stars i:nth-child(3)  { left: 8%;  top: 33%; }
+.promo-stars i:nth-child(4)  { left: 4.5%; top: 60%; }
+.promo-stars i:nth-child(5)  { left: 69%; top: 13%; }
+.promo-stars i:nth-child(6)  { left: 84%; top: 55%; }
+.promo-stars i:nth-child(7)  { left: 95.5%; top: 42%; }
+.promo-stars i:nth-child(8)  { left: 93.5%; top: 75%; }
+.promo-stars i:nth-child(9)  { left: 78%; top: 77%; }
+.promo-stars i:nth-child(10) { left: 73%; top: 33%; }
+
+.promo-stars i:nth-child(3n) {
+  opacity: 0.42;
+}
+
+.promo-stars i:nth-child(2n) {
+  width: 0.4cqw;
+  height: 0.4cqw;
+}
+
+.promo-gift {
+  position: absolute;
+  bottom: 5%;
+  left: 4.7%;
+  width: 7.3%;
+  height: auto;
+  color: #8295aa;
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.promo-sleigh {
+  position: absolute;
+  top: 5%;
+  right: 3%;
+  width: 22%;
+  height: auto;
+  color: #53677d;
+  opacity: 0.35;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .promo-banner {
+    border-radius: 11px;
+  }
+
+  .promo-divider {
+    width: 1px;
+  }
+}

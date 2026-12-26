@@ -1,0 +1,288 @@
+html {
+  scroll-padding-top: 82px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.prime.tienda {
+  min-height: 100vh;
+  line-height: 1.45;
+}
+.prime.tienda h1,
+.prime.tienda h2 {
+  font-family: Romana, serif;
+}
+.prime.tienda h3 {
+  font:
+    600 19px Manrope,
+    sans-serif;
+}
+.prime .pin,
+.prime .add {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+.prime .add {
+  flex: none;
+}
+.prime img.accesorio {
+  aspect-ratio: 1;
+  flex: none;
+  height:auto;
+  object-fit: cover;
+  background: none !important;
+}
+.prime article .row > a:first-child {
+  font-weight: 650;
+  font-size: clamp(15px, 1.35vw, 22px);
+  overflow-wrap: anywhere;
+  letter-spacing: -0.025em;
+}
+.prime article .row {
+  align-items: start;
+}
+.prime .grid {
+  align-items: start;
+}
+.prime .grid article {
+  min-width: 0;
+}
+.prime .logo {
+  display: block;
+}
+.prime .more {
+  width: fit-content;
+}
+.prime .links,
+.prime .opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin: 20px 0;
+}
+.prime .detalle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 7%;
+  margin: 40px auto;
+  max-width: 1060px;
+}
+.prime .detalle > .photo {
+  border-radius: 20px;
+}
+.prime .detalle h2 {
+  overflow-wrap: anywhere;
+}
+.prime .detalle p,
+.prime .detalle h3 {
+  margin: 20px 0;
+}
+.prime .opciones button {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 9px 18px;
+}
+.prime .opciones button[aria-pressed="true"] {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+.prime .item > :first-child:not(.photo),
+.prime .item > a {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.prime .item > .photo {
+  flex: none;
+}
+.prime .item small {
+  display: block;
+}
+.prime .item .qty {
+  flex: none;
+}
+.prime #panel .more {
+  margin-top: 20px;
+}
+.prime dialog:not([open]) {
+  pointer-events: none;
+}
+.prime button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.prime #panel nav {
+  gap: 24px;
+}
+.prime .hero .wrap {
+  pointer-events: none;
+}
+.prime .hero .wrap a {
+  pointer-events: auto;
+}
+.prime.tienda .hero p {
+  line-height: 1.64;
+}
+@media (max-width: 680px) {
+  .prime .detalle {
+    display: block;
+  }
+  .prime .detalle > .photo {
+    margin-bottom: 26px;
+  }
+  .prime article .row {
+    gap: 3px;
+  }
+  .prime article small {
+    font-size: 12px;
+  }
+  .prime .item {
+    gap: 4px;
+  }
+  .prime .qty {
+    gap: 1px;
+  }
+  .prime .hero .wrap {
+    padding-top: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prime .detalle {
+    animation: entrada 0.5s var(--ease) both;
+  }
+}
+#root > div:not(.tienda) img[src="/assets/primepep.png"] {
+  width: min(36vw, 175px);
+  object-fit: contain;
+}
+.prime article > a:first-child {
+  display: block;
+}
+.prime:not(.tienda) {
+  background: transparent;
+}
+.prime.tienda .item .photo.accesorio { width:68px; }
+.prime.tienda .item > .photo {
+  height: 68px;
+}
+.prime .hero .eyebrow svg {
+  flex: none;
+}
+.prime.tienda .detalle .more {
+  margin-top: 14px;
+}
+html[data-tema="claro"] body {
+  background: #fff;
+}
+html[data-tema="claro"] #root > div.min-h-screen:not(.tienda) {
+  background: #fcf7f7 !important;
+  color: #261d22;
+  --background: 350 35% 98%;
+  --foreground: 330 9% 14%;
+  --card: 0 0% 100%;
+  --muted-foreground: 336 7% 35%;
+  --border: 336 16% 86%;
+}
+
+html[data-tema="claro"]
+  .min-h-screen
+  :is(
+    [class*="text-[#F4F6FA]"],
+    [class*="text-white"],
+    [class*="text-[#fff]"]
+  ) {
+  color: #282026;
+}
+html[data-tema="claro"]
+  .min-h-screen
+  :is([class*="text-[#A9B3C7]"], [class*="text-[#6B"], [class*="text-[#7"]) {
+  color: #65535d;
+}
+html[data-tema="claro"] .min-h-screen [class*="text-[#FF72A7]"] {
+  color: #ae154b;
+}
+html[data-tema="claro"]
+  .min-h-screen
+  :is(
+    [class*="bg-[rgba(17"],
+    [class*="bg-[#0"],
+    [class*="bg-[#1"],
+    [class*="bg-[rgba(244"],
+    input,
+    select,
+    textarea
+  ) {
+  background: #fff;
+  color: #271e22;
+  border-color: #eadce2;
+}
+html[data-tema="claro"]
+  .min-h-screen
+  :is([class*="bg-[#FF72A7]"], [class*="from-[#FF72A7]"]) {
+  background: #ba2057;
+  color: #fff;
+}
+html[data-tema="claro"] .min-h-screen [class*="border-[rgba(244"] {
+  border-color: #eadce2;
+}
+#root .min-h-screen h1 {
+  font-family: Romana, serif;
+  font-weight: 500;
+}
+.prime .hero:after {
+  background: radial-gradient(
+    ellipse 23% 52% at var(--x, 72%) var(--y, 40%),
+    #ff579b24,
+    transparent
+  );
+}
+
+.prime .scene { max-width: none; }
+
+/* El logotipo conserva el fondo negro y el lema en ambos temas. */
+.prime.tienda[data-tema] header,
+.prime.tienda[data-tema] footer{
+ background:#000;
+ color:#f8f4f7;
+ --pink:#ff76ad;
+ border-color:#302a30;
+}
+.prime.tienda header #count{color:#260d17}
+.prime.tienda header .logo,.prime.tienda footer .logo{width:clamp(176px,16vw,244px)}
+.prime.tienda .logo img{
+ display:block;
+ width:100%;
+ aspect-ratio:4.45;
+ object-fit:cover;
+}
+#root>div:not(.tienda) img[src="/assets/primepep.png"]{
+ width:min(36vw,180px);
+ height:auto;
+ aspect-ratio:4.3;
+ object-fit:cover;
+ border-radius:5px;
+}
+.prime .miniatura{width:50px;border-radius:9px}
+.prime .linea-cesta{flex:1;min-width:0;overflow-wrap:anywhere}
+.prime.tienda .item>.vial-prime.photo{width:68px}
+.prime.tienda .photo.vial-prime{background:none}
+@media(max-width:680px){
+ .prime.tienda header .logo{width:clamp(106px,36vw,171px)}
+ .prime.tienda header #tema svg{color:#fff2fa}
+}
+@media(max-width:359px){
+ .prime.tienda header .logo{width:32vw}
+ .prime .miniatura{width:34px}
+ .prime .linea-cesta{font-size:12px}
+ .prime .linea-cesta small{font-size:11px}
+}
+.prime .cesta-pagina{max-width:760px;min-height:52vh}
+.prime .cesta-pagina>p,.prime .cesta-pagina>h2{margin-bottom:22px}
+.prime .cesta-pagina>p{margin-top:22px}
+.prime .cesta-pagina>.more{display:flex;width:fit-content;margin-top:26px}

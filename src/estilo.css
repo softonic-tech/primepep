@@ -1,0 +1,670 @@
+.prime * {
+  box-sizing: border-box;
+}
+.prime {
+  --pink: #ff438b;
+  --line: #272629;
+  color-scheme: dark;
+  scroll-padding-top: 84px;
+}
+.prime {
+  margin: 0;
+  background: #070708;
+  color: white;
+  font:
+    15px Manrope,
+    sans-serif;
+}
+.prime a,
+.prime button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.prime button,
+.prime input,
+.prime select {
+  font: inherit;
+}
+.prime button {
+  background: none;
+  padding: 0;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 36px;
+}
+.prime button:hover,
+.prime a:hover,
+.prime summary:hover,
+.prime .saved {
+  color: var(--pink);
+}
+.prime .saved svg {
+  fill: currentColor;
+}
+.prime i {
+  display: inline-flex;
+}
+.prime svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.7;
+}
+.prime .wrap {
+  width: min(86%, 1340px);
+  margin: auto;
+}
+.prime header {
+  position: sticky;
+  top: 0;
+  background: #050505fa;
+  z-index: 3;
+  border-bottom: 1px solid #ffffff1f;
+}
+.prime .bar,
+.prime .row,
+.prime .actions,
+.prime nav,
+.prime .features .wrap,
+.prime .features .wrap > div,
+.prime .primary,
+.prime .more,
+.prime .eyebrow,
+.prime .logo small,
+.prime label,
+.prime .item,
+.prime .qty {
+  display: flex;
+  align-items: center;
+}
+.prime .bar,
+.prime .row,
+.prime .features .wrap {
+  justify-content: space-between;
+}
+.prime .bar {
+  height: 84px;
+}
+.prime .logo {
+  width: clamp(164px, 14vw, 212px);
+}
+.prime .logo img {
+  display: block;
+  width: 100%;
+}
+.prime .logo small {
+  justify-content: space-between;
+  font-size: clamp(7px, 0.61vw, 9.5px);
+  letter-spacing: 0.47em;
+  margin-top: 5px;
+  white-space: nowrap;
+}
+.prime .logo small:before,
+.prime .logo small:after {
+  content: "";
+  height: 1px;
+  width: 13%;
+  background: var(--pink);
+}
+.prime nav {
+  gap: clamp(22px, 3vw, 52px);
+  font-weight: 500;
+  font-size: 14px;
+}
+.prime nav a {
+  position: relative;
+}
+.prime nav a.active {
+  color: var(--pink);
+}
+.prime nav a.active:after {
+  content: "";
+  height: 2px;
+  background: currentColor;
+  position: absolute;
+  bottom: -11px;
+  left: 0;
+  right: 0;
+}
+.prime .actions {
+  gap: 16px;
+}
+.prime .actions button {
+  position: relative;
+}
+.prime #count {
+  position: absolute;
+  right: -5px;
+  top: -1px;
+  background: var(--pink);
+  color: #080808;
+  border-radius: 50px;
+  font-size: 11px;
+  min-width: 17px;
+  line-height: 17px;
+}
+.prime .mobile,
+.prime [hidden] {
+  display: none !important;
+}
+.prime .hero {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  min-height: clamp(510px, 42vw, 735px);
+}
+.prime .scene {
+  position: absolute;
+  left: calc(50% - min(18vw, 282px));
+  width: max(74%, 878px);
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  mask-image: linear-gradient(90deg, transparent, #000 25%);
+}
+.prime .hero .wrap {
+  position: relative;
+  padding: 52px 0;
+}
+.prime .eyebrow {
+  color: var(--pink);
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+  font-size: clamp(11px, 0.86vw, 14px);
+  gap: 14px;
+}
+.prime .eyebrow:before {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: currentColor;
+}
+.prime h1,
+.prime h2,
+.prime h3,
+.prime p {
+  margin: 0;
+}
+.prime h1 {
+  font-size: clamp(68px, 6.15vw, 103px);
+  letter-spacing: -0.064em;
+  line-height: 1.01;
+  font-weight: 740;
+  margin: 24px 0 20px;
+}
+.prime em {
+  color: var(--pink);
+  background: linear-gradient(110deg, #ff7aac, #ff2477 86%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.08em;
+}
+.prime p,
+.prime .note,
+.prime details {
+  color: #bcbac1;
+  line-height: 1.65;
+}
+.prime .hero p {
+  font-size: clamp(16px, 1.24vw, 21px);
+  max-width: 24em;
+}
+.prime .primary {
+  display: inline-flex;
+  background: linear-gradient(115deg, #ff579b, #fb277b);
+  color: white;
+  min-height: 52px;
+  padding: 0 27px;
+  border-radius: 9px;
+  gap: 23px;
+  font-weight: 650;
+  justify-content: center;
+}
+.prime .primary:hover {
+  filter: brightness(1.13);
+  color: white;
+}
+.prime .hero .primary {
+  margin-top: 30px;
+}
+.prime .features {
+  background: #0f0f11;
+  border-block: 1px solid var(--line);
+}
+.prime .features .wrap {
+  padding: 30px 0;
+}
+.prime .features .wrap > div {
+  gap: 16px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.prime .features .wrap > div + div {
+  border-left: 1px solid #333235;
+  padding-left: 4%;
+}
+.prime .features svg {
+  width: 33px;
+  height: 33px;
+  color: var(--pink);
+  stroke-width: 1.55;
+}
+.prime .features small {
+  display: block;
+  color: #aaa8af;
+  font-weight: 400;
+  font-size: 13px;
+}
+.prime .block {
+  padding: 60px 0;
+}
+.prime h2 {
+  font-size: clamp(28px, 2.55vw, 44px);
+  letter-spacing: -0.045em;
+  font-weight: 660;
+}
+.prime .more {
+  gap: 10px;
+  color: var(--pink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.prime .more:hover {
+  color: white;
+}
+.prime .grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin: 30px 0 20px;
+}
+.prime article {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #111113;
+  border: 1px solid var(--line);
+}
+.prime article:hover {
+  border-color: #624252;
+}
+.prime .photo {
+  aspect-ratio: 1;
+  display: block;
+  width: 100%;
+}
+.prime article .fav {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border-radius: 50%;
+  width: 36px;
+  background: #111a;
+}
+.prime article .row {
+  padding: 16px;
+  gap: 8px;
+}
+.prime article .row button:first-child {
+  text-align: left;
+  display: block;
+  font-weight: 600;
+  font-size: 19px;
+}
+.prime article small,
+.prime .item small {
+  display: block;
+  color: #b5b3bb;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.prime .add {
+  border: 1px solid #ffffff33;
+  border-radius: 9px;
+  width: 40px;
+  height: 40px;
+}
+.prime .note {
+  font-size: 13px;
+}
+.prime .info {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 40% 60%;
+}
+.prime .info p + p {
+  margin-top: 16px;
+}
+.prime details {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.prime details:first-child {
+  padding-top: 5px;
+}
+.prime summary {
+  color: white;
+  cursor: pointer;
+  font-weight: 550;
+  display: flex;
+  justify-content: space-between;
+}
+.prime summary:after {
+  content: "+";
+  color: var(--pink);
+}
+.prime details[open] summary {
+  margin-bottom: 12px;
+}
+.prime details[open] summary:after {
+  content: "−";
+}
+.prime footer {
+  border-top: 1px solid var(--line);
+  padding: 35px 0;
+  color: #aaa;
+}
+.prime dialog {
+  margin: 0 0 0 auto;
+  width: min(440px, 100%);
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  background: #101012;
+  border: none;
+  padding: 26px;
+}
+.prime dialog::backdrop {
+  background: #000a;
+  backdrop-filter: blur(5px);
+}
+.prime:has(dialog[open]) {
+  overflow: hidden;
+}
+.prime dialog h2 {
+  font-size: 26px;
+}
+.prime #panel {
+  margin-top: 24px;
+}
+.prime #panel .photo {
+  border-radius: 14px;
+  max-width: 320px;
+  margin: 0 auto 18px;
+}
+.prime #panel .primary {
+  width: 100%;
+  margin: 20px 0;
+}
+.prime #panel nav {
+  display: grid;
+}
+.prime #panel nav a:after {
+  display: none;
+}
+.prime #panel p {
+  margin-top: 14px;
+}
+.prime .item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 10px;
+}
+.prime .item .photo {
+  width: 68px;
+  margin: 0 !important;
+  border-radius: 8px !important;
+}
+.prime .item > button:nth-child(2) {
+  display: block;
+  text-align: left;
+  margin-right: auto;
+}
+.prime .qty {
+  gap: 5px;
+}
+.prime #filters {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+.prime label,
+.prime select {
+  background: #19191b;
+  border: 1px solid #383839;
+  padding: 14px;
+  gap: 10px;
+  border-radius: 10px;
+  flex: 1;
+}
+.prime select {
+  flex: none;
+}
+.prime input {
+  width: 100%;
+  background: none;
+  border: 0;
+  min-width: 0;
+}
+@media (max-width: 1100px) {
+  .prime .wrap {
+    width: 92%;
+  }
+  .prime .scene {
+    width: 76%;
+    left: 32%;
+    object-fit: fill;
+    height: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    mask-image:
+      linear-gradient(90deg, transparent, #000 25%),
+      linear-gradient(transparent, black 9%, black 90%, transparent);
+    mask-composite: intersect;
+  }
+  .prime .hero {
+    min-height: 465px;
+  }
+  .prime .hero p {
+    max-width: 39vw;
+  }
+  .prime h1 {
+    font-size: 6.6vw;
+  }
+  .prime .features .wrap > div {
+    gap: 9px;
+    font-size: 14px;
+  }
+  .prime .features small {
+    font-size: 12px;
+  }
+  .prime .features .wrap > div + div {
+    padding-left: 2%;
+  }
+  .prime .grid {
+    gap: 12px;
+  }
+}
+@media (max-width: 900px) {
+  .prime .mobile {
+    display: flex !important;
+  }
+  .prime header nav {
+    display: none;
+  }
+  .prime .bar {
+    height: 68px;
+  }
+  .prime .actions {
+    gap: 6px;
+  }
+  .prime .features .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  .prime .features .wrap > div + div {
+    border: 0;
+    padding: 0;
+  }
+  .prime .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .prime .info {
+    display: block;
+  }
+  .prime .info h2 {
+    margin-bottom: 24px;
+  }
+  .prime .hero {
+    min-height: 405px;
+  }
+  .prime .eyebrow {
+    font-size: 10px;
+  }
+}
+@media (max-width: 680px) {
+  .prime .wrap {
+    width: 90%;
+  }
+  .prime .logo {
+    width: 133px;
+  }
+  .prime .logo small {
+    font-size: 5.8px;
+  }
+  .prime .bar {
+    gap: 8px;
+  }
+  .prime .bar .logo {
+    margin-right: auto;
+  }
+  .prime .actions {
+    gap: 3px;
+  }
+  .prime svg {
+    width: 20px;
+    height: 20px;
+  }
+  .prime .hero {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .prime .hero .wrap {
+    padding: 40px 0 0;
+    text-align: center;
+  }
+  .prime .scene {
+    position: relative;
+    left: -19%;
+    width: 138%;
+    transform: none;
+    margin-top: -12px;
+    mask-image: linear-gradient(transparent, #000 12%);
+  }
+  .prime .eyebrow {
+    justify-content: center;
+    font-size: 9px;
+  }
+  .prime .eyebrow:before {
+    display: none;
+  }
+  .prime h1 {
+    font-size: clamp(44px, 12vw, 68px);
+    margin: 17px 0;
+  }
+  .prime .hero p {
+    font-size: 15px;
+    max-width: 350px;
+    margin: auto;
+  }
+  .prime .hero .primary {
+    position: relative;
+    z-index: 1;
+    margin-top: 20px;
+    min-height: 46px;
+  }
+  .prime .features .wrap {
+    gap: 18px 8px;
+    padding: 22px 0;
+  }
+  .prime .features .wrap > div {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .prime .features small {
+    font-size: 10px;
+  }
+  .prime .features svg {
+    width: 22px;
+    height: 22px;
+  }
+  .prime .block {
+    padding: 35px 0;
+  }
+  .prime .block > .row,
+  .prime footer .row,
+  .prime #filters {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .prime #filters > * {
+    width: 100%;
+  }
+  .prime .grid {
+    margin-top: 20px;
+  }
+  .prime article .row {
+    padding: 10px;
+  }
+  .prime article .row button:first-child {
+    font-size: 15px;
+  }
+  .prime article .fav {
+    right: 1px;
+    top: 1px;
+    background: none;
+  }
+  .prime .add {
+    width: 32px;
+    height: 32px;
+  }
+  .prime .more {
+    font-size: 13px;
+  }
+  .prime dialog {
+    padding: 20px;
+  }
+}
+@media (min-width: 1750px) {
+  .prime .scene {
+    width: 1295px;
+    left: calc(50% - 315px);
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 25%,
+      #000 81%,
+      transparent
+    );
+  }
+}
+@media (max-width: 360px) {
+  .prime .actions button,
+  .prime .mobile {
+    min-width: 28px;
+  }
+  .prime .logo {
+    width: 122px;
+  }
+  .prime .logo small {
+    font-size: 5px;
+  }
+}

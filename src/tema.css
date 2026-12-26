@@ -1,0 +1,184 @@
+.prime #tema {
+  border-radius: 30px;
+  padding: 3px;
+  position: relative;
+  background: #f4edef;
+  border: 1px solid #eadfe2;
+  color: #72636b;
+  gap: 0;
+}
+.prime #tema:before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 5px #47122c22;
+}
+.prime #tema svg {
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  position: relative;
+}
+.prime #tema svg:first-child {
+  color: var(--pink);
+}
+.prime[data-tema="oscuro"] #tema {
+  background: #231c24;
+  border-color: #463841;
+  color: #ccc1c9;
+}
+.prime[data-tema="oscuro"] #tema:before {
+  transform: translateX(28px);
+  background: #ff72a7;
+}
+.prime[data-tema="oscuro"] #tema svg:first-child {
+  color: inherit;
+}
+.prime[data-tema="oscuro"] #tema svg:last-child {
+  color: #1b0c13;
+}
+.prime[data-tema="claro"] .nocturna,
+.prime[data-tema="oscuro"] .diurna {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prime #tema:before {
+    transition:
+      transform 0.32s var(--ease),
+      background-color 0.28s;
+  }
+  .prime,
+  .prime footer,
+  .prime #nosotros {
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      box-shadow 0.3s;
+  }
+}
+.prime[data-tema="oscuro"] {
+  color-scheme: dark;
+  --pink: #ff72a7;
+  --ink: #fff8fa;
+  --line: #302931;
+  --base: #09080b;
+  --panel: #161217;
+  background: var(--base);
+}
+.prime[data-tema="oscuro"] :is(header, article) {
+  background: var(--base);
+}
+.prime[data-tema="oscuro"] header {
+  border-color: var(--line);
+}
+.prime[data-tema="oscuro"] header.elevado {
+  background: #09080bf2;
+}
+
+.prime[data-tema="oscuro"] .hero {
+  background: #000;
+}
+.prime[data-tema="oscuro"] .nocturna {
+  width: 76%;
+  right: -7%;
+  mask-image: linear-gradient(90deg, transparent, #000 23%);
+}
+.prime[data-tema="oscuro"] :is(.eyebrow, .more:hover) {
+  color: var(--pink);
+}
+.prime[data-tema="oscuro"]
+  :is(p, details, .note, article small, .item small, footer) {
+  color: #c9bfc8;
+}
+.prime[data-tema="oscuro"] .primary,
+.prime[data-tema="oscuro"] #count {
+  background: var(--pink);
+  color: #220b16;
+}
+.prime[data-tema="oscuro"] .primary:hover {
+  background: #ff98bf;
+}
+.prime[data-tema="oscuro"] :is(dialog, footer, #nosotros) {
+  background: var(--panel);
+}
+.prime[data-tema="oscuro"] #nosotros {
+  box-shadow: 0 0 0 100vmax var(--panel);
+}
+.prime[data-tema="oscuro"] :is(label, select) {
+  background: #211c23;
+  color: var(--ink);
+}
+.prime[data-tema="oscuro"] :is(.pin, article .fav) {
+  background: #201820dc;
+  color: var(--ink);
+}
+.prime[data-tema="oscuro"]
+  :is(.pin:hover, article .fav:hover, article .fav.saved) {
+  color: var(--pink);
+}
+.prime[data-tema="oscuro"] .pin i {
+  background: #3b2632;
+  border-color: #664354;
+}
+.prime[data-tema="oscuro"] .more {
+  color: #fcebf4;
+  border-color: #665961;
+}
+.prime[data-tema="oscuro"] .add {
+  border-color: #4b404c;
+}
+.prime[data-tema="oscuro"] .add:hover {
+  color: #210d17;
+}
+@media (min-width: 1783px) {
+  .prime[data-tema="oscuro"] .nocturna {
+    width: 1350px;
+    right: calc(50% - 1000px);
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 23%,
+      black 82%,
+      transparent
+    );
+  }
+}
+@media (max-width: 680px) {
+  .prime[data-tema="oscuro"] .nocturna {
+    width: 139%;
+    left: -19.5%;
+    right: auto;
+    mask-image: linear-gradient(transparent, #000 11%);
+  }
+  .prime .bar {
+    gap: 3px;
+  }
+  .prime .bar .logo {
+    width: clamp(104px, 33vw, 155px);
+  }
+  .prime #tema {
+    padding: 0;
+    border: none;
+    background: transparent !important;
+  }
+  .prime #tema:before,
+  .prime[data-tema="claro"] #tema svg:first-child,
+  .prime[data-tema="oscuro"] #tema svg:last-child {
+    display: none;
+  }
+  .prime #tema svg {
+    padding: 4px;
+  }
+}
+@media (max-width: 360px) {
+  .prime .actions {
+    gap: 0;
+  }
+  .prime .bar .logo {
+    width: 32vw;
+  }
+}

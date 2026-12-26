@@ -1,0 +1,25 @@
+.vial-prime, .prime .photo.vial-prime {
+ position:relative;
+ isolation:isolate;
+ display:block;
+ overflow:hidden;
+ background:none;
+ aspect-ratio:1;
+ flex-shrink:0;
+}
+.vial-prime .vial-estudio,.vial-prime svg {
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+}
+.vial-prime .vial-estudio{
+ background-image:url('/assets/viales-dual.png');
+ background-size:200% 100%;
+}
+.prime .vial-prime svg{width:100%;height:100%}
+@media(prefers-reduced-motion:no-preference){
+ .prime article .vial-prime>*{transition:transform .55s var(--ease)}
+ .prime article:hover .vial-prime>*{transform:scale(1.035)}
+}

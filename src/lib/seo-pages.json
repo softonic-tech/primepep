@@ -1,0 +1,265 @@
+{
+  "siteUrl": "https://primepep.invalid",
+  "ogImage": "https://primepep.invalid/assets/portada.png",
+  "pages": [
+    {
+      "path": "/",
+      "title": "Research Peptides UK | PRIMEPEP",
+      "description": "Explore PRIMEPEP research materials, product specifications and certificates of analysis. Review available options and ordering information. Research use only.",
+      "h1": "Research Peptides for Laboratory Use",
+      "index": true
+    },
+    {
+      "path": "/faq",
+      "title": "Frequently Asked Questions | PRIMEPEP",
+      "description": "Find answers to PRIMEPEP questions about orders, payments, shipping, product information, accounts and support. Contact our team if you need further help.",
+      "h1": "Frequently Asked Questions",
+      "index": true
+    },
+    {
+      "path": "/standards",
+      "title": "Quality Standards and Testing | PRIMEPEP",
+      "description": "Read about PRIMEPEP quality standards, product documentation and certificates of analysis. Explore our approach to materials intended for laboratory research.",
+      "h1": "Quality Standards and Testing",
+      "index": true
+    },
+    {
+      "path": "/track-order",
+      "title": "Track Your Order | PRIMEPEP",
+      "description": "Check your PRIMEPEP order status and delivery updates. Use your order details to track a shipment or contact support for help with your order.",
+      "h1": "Track Your Order",
+      "index": false
+    },
+    {
+      "path": "/contact-info",
+      "title": "Contact PRIMEPEP | Customer Support",
+      "description": "Contact PRIMEPEP for help with orders, product documentation and shipping questions. Find our current support channels, response times and business information.",
+      "h1": "Contact PRIMEPEP",
+      "index": true
+    },
+    {
+      "path": "/contact",
+      "title": "Send an Enquiry | PRIMEPEP",
+      "description": "Send the PRIMEPEP team an enquiry about your order, shipping or product documentation. Include your order reference where relevant so support can assist you.",
+      "h1": "Send an Enquiry",
+      "index": true
+    },
+    {
+      "path": "/shipping",
+      "title": "Shipping and Delivery Information | PRIMEPEP",
+      "description": "Read PRIMEPEP shipping information, including destinations, delivery options, processing times, tracking and support for delayed or damaged shipments.",
+      "h1": "Shipping and Delivery Information",
+      "index": true
+    },
+    {
+      "path": "/privacy",
+      "title": "Privacy Policy | PRIMEPEP",
+      "description": "Read the PRIMEPEP privacy policy to understand how personal information is collected, used and protected, and how to contact us about your privacy choices.",
+      "h1": "Privacy Policy",
+      "index": true
+    },
+    {
+      "path": "/terms",
+      "title": "Terms and Conditions | PRIMEPEP",
+      "description": "Review the terms and conditions for using the PRIMEPEP website and placing orders, including purchasing requirements, account responsibilities and support.",
+      "h1": "Terms and Conditions",
+      "index": true
+    },
+    {
+      "path": "/refund",
+      "title": "Refund and Returns Policy | PRIMEPEP",
+      "description": "Review the PRIMEPEP refund and returns policy, including eligibility, the request process and how to contact support about damaged, incorrect or missing items.",
+      "h1": "Refund and Returns Policy",
+      "index": true
+    },
+    {
+      "path": "/legal",
+      "title": "Research Use and Legal Information | PRIMEPEP",
+      "description": "Review PRIMEPEP research-use information, product limitations and website policies. Read the relevant terms and contact support if you need further details.",
+      "h1": "Research Use and Legal Information",
+      "index": true
+    },
+    {
+      "path": "/login",
+      "title": "Account Login | PRIMEPEP",
+      "description": "Sign in to your PRIMEPEP account to manage orders and account details, or use password recovery if you need help accessing your account.",
+      "h1": "Account Login",
+      "index": false
+    },
+    {
+      "path": "/shop",
+      "title": "Research Materials Catalogue | PRIMEPEP",
+      "description": "Browse the PRIMEPEP catalogue to compare research materials, available sizes and product documentation. Review individual product details. For laboratory use only.",
+      "h1": "Research Materials Catalogue",
+      "index": true
+    },
+    {
+      "path": "/product/retatrutide",
+      "title": "Retatrutide Research Material | PRIMEPEP",
+      "description": "Explore Retatrutide research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "Retatrutide Research Material",
+      "index": true,
+      "productName": "Retatrutide"
+    },
+    {
+      "path": "/product/bpc-157",
+      "title": "BPC-157 Research Material | PRIMEPEP",
+      "description": "Explore BPC-157 research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "BPC-157 Research Material",
+      "index": true,
+      "productName": "BPC-157"
+    },
+    {
+      "path": "/product/ghk-cu",
+      "title": "GHK-Cu Research Material | PRIMEPEP",
+      "description": "Explore GHK-Cu research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "GHK-Cu Research Material",
+      "index": true,
+      "productName": "GHK-Cu"
+    },
+    {
+      "path": "/product/tb-500",
+      "title": "TB-500 Research Material | PRIMEPEP",
+      "description": "Explore TB-500 research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "TB-500 Research Material",
+      "index": true,
+      "productName": "TB-500"
+    },
+    {
+      "path": "/product/tirzepatide",
+      "title": "Tirzepatide Research Material | PRIMEPEP",
+      "description": "Explore Tirzepatide research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "Tirzepatide Research Material",
+      "index": true,
+      "productName": "Tirzepatide"
+    },
+    {
+      "path": "/product/semaglutide",
+      "title": "Semaglutide Research Material | PRIMEPEP",
+      "description": "Explore Semaglutide research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "Semaglutide Research Material",
+      "index": true,
+      "productName": "Semaglutide"
+    },
+    {
+      "path": "/product/tesamorelin",
+      "title": "Tesamorelin Research Material | PRIMEPEP",
+      "description": "Explore Tesamorelin research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "Tesamorelin Research Material",
+      "index": true,
+      "productName": "Tesamorelin"
+    },
+    {
+      "path": "/product/bpc-157-tb-500",
+      "title": "BPC-157 + TB-500 Research Material | PRIMEPEP",
+      "description": "Explore BPC-157 + TB-500 research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "BPC-157 + TB-500 Research Material",
+      "index": true,
+      "productName": "BPC-157 + TB-500"
+    },
+    {
+      "path": "/product/mt-2",
+      "title": "MT-2 Research Material | PRIMEPEP",
+      "description": "Explore MT-2 research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "MT-2 Research Material",
+      "index": true,
+      "productName": "MT-2"
+    },
+    {
+      "path": "/product/bac-water",
+      "title": "Bacteriostatic Water Research Material | PRIMEPEP",
+      "description": "Explore Bacteriostatic Water research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "Bacteriostatic Water Research Material",
+      "index": true,
+      "productName": "Bacteriostatic Water"
+    },
+    {
+      "path": "/product/hgh-191aa",
+      "title": "HGH 191AA Research Material | PRIMEPEP",
+      "description": "Explore HGH 191AA research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "HGH 191AA Research Material",
+      "index": true,
+      "productName": "HGH 191AA"
+    },
+    {
+      "path": "/product/klow",
+      "title": "KLOW Research Material | PRIMEPEP",
+      "description": "Explore KLOW research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "KLOW Research Material",
+      "index": true,
+      "productName": "KLOW"
+    },
+    {
+      "path": "/product/nad",
+      "title": "NAD+ Research Material | PRIMEPEP",
+      "description": "Explore NAD+ research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "NAD+ Research Material",
+      "index": true,
+      "productName": "NAD+"
+    },
+    {
+      "path": "/product/cjc-1295-no-dac",
+      "title": "CJC-1295 No DAC Research Material | PRIMEPEP",
+      "description": "Explore CJC-1295 No DAC research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "CJC-1295 No DAC Research Material",
+      "index": true,
+      "productName": "CJC-1295 No DAC"
+    },
+    {
+      "path": "/product/ipamorelin",
+      "title": "Ipamorelin Research Material | PRIMEPEP",
+      "description": "Explore Ipamorelin research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "Ipamorelin Research Material",
+      "index": true,
+      "productName": "Ipamorelin"
+    },
+    {
+      "path": "/product/pt-141",
+      "title": "PT-141 Research Material | PRIMEPEP",
+      "description": "Explore PT-141 research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "PT-141 Research Material",
+      "index": true,
+      "productName": "PT-141"
+    },
+    {
+      "path": "/product/ss-31",
+      "title": "SS-31 Research Material | PRIMEPEP",
+      "description": "Explore SS-31 research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "SS-31 Research Material",
+      "index": true,
+      "productName": "SS-31"
+    },
+    {
+      "path": "/product/selank",
+      "title": "Selank Research Material | PRIMEPEP",
+      "description": "Explore Selank research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "Selank Research Material",
+      "index": true,
+      "productName": "Selank"
+    },
+    {
+      "path": "/product/igf-1-lr3",
+      "title": "IGF-1 LR3 Research Material | PRIMEPEP",
+      "description": "Explore IGF-1 LR3 research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "IGF-1 LR3 Research Material",
+      "index": true,
+      "productName": "IGF-1 LR3"
+    },
+    {
+      "path": "/product/semax",
+      "title": "Semax Research Material | PRIMEPEP",
+      "description": "Explore Semax research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "Semax Research Material",
+      "index": true,
+      "productName": "Semax"
+    },
+    {
+      "path": "/product/mots-c",
+      "title": "MOTS-C Research Material | PRIMEPEP",
+      "description": "Explore MOTS-C research material from PRIMEPEP. Review available sizes, product specifications and certificates of analysis. For laboratory research use only.",
+      "h1": "MOTS-C Research Material",
+      "index": true,
+      "productName": "MOTS-C"
+    }
+  ]
+}
